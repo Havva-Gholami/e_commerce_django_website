@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+{% block content %}
+
+<br><br><br><br>
+<div class="card mb-3">
+    <div class="row g-0">
+        <div class="col-md-4">
+            <img src="{{ product.picture.url }}" class="img-fluid rounded-start" alt="...">
+        </div>
+        <div class="col-md-8">
+            <div class="card-body">
+                <h5 class="card-title">{{ product.name }}</h5>
+                <p class="card-text">{{ product.describtion }}</p>
+                <p class="card-text">قیمت : {{ product.price }} تومان</p>
+                <br><br>
+                <button class='btn btn-secondary' type='button' value='{{ product.id }}' id="add-cart">اضافه کردن به سبد خرید</button>
+
+
+                <a href="{% url 'home' %}" class='btn btn-secondary'>بازگشت به صفحه اصلی</a>
+            </div>
+        </div>
+    </div>
+</div>
+<br><br><br><br><br><br><br>
+<script>
+    $(document).on('click', '#add-cart', function(e) {
+        e.preventDefault();
+        $.ajax({
+            type: 'POST',
+            url:"{% url 'cart_add' %}",
+            data: {
+                product_id: $('#add-cart').val(),
+                csrfmiddlewaretoken: '{{ csrf_token }}',
+                action: 'post'
+           },
+
+            success: function (json) {
+                document.getElementById('cart_quantity').textContent = json.qty
+            },
+
+        })
+    })
+</script>
+{% endblock %}

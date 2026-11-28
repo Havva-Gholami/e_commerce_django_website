@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block content %}
+
+<!-- Header-->
+<header class="bg-dark py-5">
+    <div class="container px-4 px-lg-5 my-5">
+        <div class="text-center text-white">
+            <h1 class="display-4 fw-bolder">ثبت نام کنید</h1>
+            <p class="lead fw-normal text-white-50 mb-0">ایجاد صفحه کاربری</p>
+        </div>
+    </div>
+</header>
+
+<center>
+    <form method="POST" action="{% url 'signup' %}">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <br><br>
+        <button type="submit" class="btn btn-primary">ثبت نام کنید</button>
+    </form>
+</center>
+
+&hearts;با جوین شدن به صفحه ما به ما انرژی دهید&hearts;
+{% endblock %}

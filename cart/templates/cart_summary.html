@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% load static %}
+{% block content %}
+<!-- Header-->
+<header class="bg-dark py-5">
+    <div class="container px-4 px-lg-5 my-5">
+        <div class="text-center text-white">
+            <h1 class="display-4 fw-bolder">سبد خرید</h1>
+            <p class="lead fw-normal text-white-50 mb-0">اینجا خرید های شما اضافه میشه</p>
+        </div>
+    </div>
+</header>
+<br>
+{% if cart_products %}
+{% for product in cart_products %}
+<div class="card mb-3">
+    <div class="row g-0">
+        <div class="col-md-4">
+            <img src="{{ product.picture.url }}" class="img-fluid rounded-start" alt="...">
+        </div>
+        <div class="col-md-8">
+            <div class="card-body">
+                <h5 class="card-title">{{ product.name }}</h5>
+                <p class="card-text">{{ procuct.describtion }}</p>
+                <p class="card-text">قیمت : {{ product.price }} تومان</p>
+                <br><br>
+                <a href="{% url 'home' %}" class='btn btn-secondary'>بازگشت به صفحه اصلی</a>
+            </div>
+        </div>
+    </div>
+</div>
+{% endfor %}
+{% else %}
+<center><p class="container">سبد خرید خالی</p></center>
+{% endif %}
+<br><br><br><br><br><br>
+{% endblock %}
